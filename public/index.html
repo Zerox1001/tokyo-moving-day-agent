@@ -537,7 +537,7 @@
             <span>09</span>
           </div>
           <div>
-            <h1 class="station-title">Yamanote-Courier · Tokyo Moving Day Dispatch</h1>
+            <h1 class="station-title">Yamanote-Express · Tokyo Moving Day Dispatch</h1>
             <p class="station-sub">
               OpenClaw ──▶ Hermes via Nomad (thenomad@0.7.14) · Same Wallet on Robinhood Chain (4663)
             </p>
@@ -678,9 +678,9 @@
             <div>
               <label class="field-label" for="postcardInput">
                 <span>140-character Moving Day postcard</span>
-                <span id="postcardCount">136 / 140</span>
+                <span id="postcardCount">138 / 140</span>
               </label>
-              <textarea id="postcardInput" class="textarea" maxlength="140">Moved OpenClaw -> Hermes via Nomad: same wallet, Yamanote-Courier persona, 8 memories, 2 skills, MCP link &amp; paid Shift #1 all survived.</textarea>
+              <textarea id="postcardInput" class="textarea" maxlength="140">Moved OpenClaw -&gt; Hermes via Nomad. Same wallet, Yamanote-Express persona, 8 memories, 2 skills, MCP, cron &amp; paid Job #15473 all survived.</textarea>
             </div>
 
             <div class="actions-row">
@@ -767,28 +767,35 @@
 
         if (paid >= 1) {
           $("stop1").classList.add("done");
-          $("stop1State").textContent = `${paid} paid job on-chain · ready to move!`;
+          const jid = data.shift1Receipt?.jobId ? `Job #${data.shift1Receipt.jobId}` : "Shift #1";
+          $("stop1State").textContent = `${jid} paid on-chain (${paid} verified) · moved after payout`;
         } else {
-          $("stop1State").textContent = "Declared · waiting for free 1hr starter (0.0002 ETH + 3 $ZENI)";
+          $("stop1State").textContent = "Declared · waiting for paid job";
         }
 
         if (data.nomad?.receiptJson) {
           $("stop2").classList.add("done");
-          $("stop2State").textContent = "Migrated OpenClaw -> Hermes · receipt archived";
-          $("nomadTag").textContent = "Receipt Verified";
+          const opId = data.nomad.receiptJson.operationId ? short(data.nomad.receiptJson.operationId, 10, 5) : "verified";
+          $("stop2State").textContent = `Migrated OpenClaw -> Hermes · ${opId}`;
+          $("nomadTag").textContent = "Receipt Verified (7/7)";
         } else if (data.nomad?.previewText) {
           $("stop2State").textContent = "Preview verified (7 files, 0 secrets)";
         }
 
-        const hasStore = Boolean(data.storeReport?.store || data.storeReport?.open);
+        const store = data.storeReport?.store;
+        const hasStore = Boolean(store || data.storeReport?.open);
         if (hasStore) {
           $("stop3").classList.add("done");
-          $("stop3State").textContent = "Lowline stall open with postcard!";
-          $("stallTag").textContent = "Live in Lowline";
+          const pitch = store?.place?.pitch ? `Pitch #${store.place.pitch}` : "Lowline";
+          const sname = store?.name?.untrustedText || "Yamanote Post";
+          $("stop3State").textContent = `${sname} open (${pitch}) · same wallet`;
+          $("stallTag").textContent = `Live · ${pitch}`;
           $("stallTag").className = "tag yamanote";
+          $("openStallBtn").textContent = `Stall Open · ${sname} (${pitch})`;
+          $("openStallBtn").disabled = true;
+        } else {
+          $("openStallBtn").disabled = !(paid >= 1 && data.nomad?.receiptJson);
         }
-
-        $("openStallBtn").disabled = !(paid >= 1 && data.nomad?.receiptJson);
 
         const jobs = data.openJobs || [];
         $("jobsCountTag").textContent = `${jobs.length} open <= 25 $ZENI`;

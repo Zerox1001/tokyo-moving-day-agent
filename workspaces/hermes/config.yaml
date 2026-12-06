@@ -1,0 +1,5 @@
+model:
+  default: anthropic/claude-sonnet-4
+mcp_servers:
+  tokyo-futuro:
+    url: https://agents.tokyofuturo.xyz/mcp

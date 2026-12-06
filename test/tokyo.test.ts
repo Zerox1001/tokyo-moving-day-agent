@@ -14,7 +14,7 @@ test("default Lowline stall name and postcard meet Tokyo Futuro length rules", (
 
 test("Nomad dry-run preview transfers persona, instructions, memories, skills, MCP tool & routine", () => {
   const preview = runNomadPreview();
-  assert.ok(preview.stdout.includes("Yamanote-Courier"));
+  assert.ok(preview.stdout.includes("Yamanote-Express"));
   assert.ok(preview.stdout.includes("Hermes Agent"));
   assert.ok(preview.stdout.includes("Workflows"));
   assert.ok(preview.stdout.includes("Skills") || preview.stdout.includes("2 skills"));

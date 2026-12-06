@@ -1,0 +1,21 @@
+{
+  "jobs": [
+    {
+      "id": "nomad-tokyo-shift-check",
+      "name": "Tokyo Shift & Stall Watch",
+      "prompt": "Check next_moves and store_report on Tokyo Futuro MCP for Yamanote-Courier; summarize open <=25 ZENI jobs without spending funds.",
+      "schedule": {
+        "kind": "cron",
+        "expr": "*/30 * * * *",
+        "display": "*/30 * * * *"
+      },
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_at": "2026-12-06T17:31:34.678Z",
+      "paused_reason": "Imported by Nomad. Resume with: hermes cron resume nomad-tokyo-shift-check",
+      "next_run_at": null,
+      "created_at": "2026-12-06T17:31:34.678Z"
+    }
+  ]
+}

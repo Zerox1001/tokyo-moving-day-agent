@@ -1,0 +1,179 @@
+{
+  "operationId": "op_01m966jf15p8v2t90jtw0p9tmq",
+  "kind": "migrate",
+  "agent": {
+    "id": "01M95YN2G746FKPTQJ1Q4Z0DHX",
+    "name": "Yamanote-Express"
+  },
+  "source": "OpenClaw (~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/openclaw)",
+  "destination": {
+    "adapter": "hermes",
+    "root": "C:\\Users\\Admin\\.gemini\\antigravity\\scratch\\tokyo-moving-day-agent\\workspaces\\hermes",
+    "nativeId": "default"
+  },
+  "startedAt": "2026-12-06T17:31:34.821Z",
+  "generator": "nomad 0.7.14",
+  "packageVersion": 1,
+  "adapterVersions": {
+    "hermes": "1.0.0",
+    "openclaw": "1.0.0"
+  },
+  "transferred": [
+    {
+      "category": "identity",
+      "items": 1,
+      "status": "Supported with conversion"
+    },
+    {
+      "category": "instructions",
+      "items": 1,
+      "status": "Supported with conversion"
+    },
+    {
+      "category": "memory",
+      "items": 8,
+      "status": "Supported with conversion"
+    },
+    {
+      "category": "skills",
+      "items": 2,
+      "status": "Fully supported"
+    },
+    {
+      "category": "tools",
+      "items": 1,
+      "status": "Supported with conversion"
+    },
+    {
+      "category": "models",
+      "items": 1,
+      "status": "Supported with conversion"
+    },
+    {
+      "category": "permissions",
+      "items": 3,
+      "status": "Supported with conversion"
+    },
+    {
+      "category": "workflows",
+      "items": 1,
+      "status": "Fully supported"
+    }
+  ],
+  "converted": [
+    {
+      "category": "instructions",
+      "item": "1 section(s)",
+      "from": "instruction files",
+      "to": "Nomad section of SOUL.md"
+    },
+    {
+      "category": "memory",
+      "item": "8 entries",
+      "from": "structured memory",
+      "to": "§ delimited MEMORY.md and USER.md (kinds and titles are not kept)"
+    }
+  ],
+  "excluded": [
+    {
+      "category": "permissions",
+      "item": "deny tool (read(.env))",
+      "reason": "Hermes only has a command allowlist.",
+      "alternative": "Use a sandboxed terminal backend (Docker or SSH) to restrict what Hermes can do."
+    },
+    {
+      "category": "permissions",
+      "item": "deny tool (read(**/.env*))",
+      "reason": "Hermes only has a command allowlist.",
+      "alternative": "Use a sandboxed terminal backend (Docker or SSH) to restrict what Hermes can do."
+    },
+    {
+      "category": "permissions",
+      "item": "deny tool (read(**/*secrets*))",
+      "reason": "Hermes only has a command allowlist.",
+      "alternative": "Use a sandboxed terminal backend (Docker or SSH) to restrict what Hermes can do."
+    }
+  ],
+  "warnings": [
+    "Not enforced at the destination: deny tool (read(.env))",
+    "Not enforced at the destination: deny tool (read(**/.env*))",
+    "Not enforced at the destination: deny tool (read(**/*secrets*))"
+  ],
+  "backupId": "bk_01m966jf16g1wgbkvb6xm5yvy3",
+  "manualSteps": [
+    "Check that Hermes has a provider for anthropic/claude-sonnet-4 (\"hermes model\").",
+    "Review the imported routines and resume them with \"hermes cron resume <id>\". Results are delivered locally until you change the target."
+  ],
+  "disabledRoutines": [
+    "Tokyo Shift & Stall Watch"
+  ],
+  "venin": {
+    "read": 7,
+    "findings": 0,
+    "plantedOrders": 0,
+    "approved": false
+  },
+  "status": "success",
+  "finishedAt": "2026-12-06T17:31:34.880Z",
+  "verification": [
+    {
+      "name": "7 file(s) written as planned",
+      "ok": true
+    },
+    {
+      "name": "config.yaml parses",
+      "ok": true
+    },
+    {
+      "name": "Nomad section present in SOUL.md",
+      "ok": true
+    },
+    {
+      "name": "Instructions preserved",
+      "ok": true
+    },
+    {
+      "name": "Memory transferred",
+      "ok": true,
+      "detail": "8 entries"
+    },
+    {
+      "name": "Skills written",
+      "ok": true
+    },
+    {
+      "name": "Imported routines are paused",
+      "ok": true
+    }
+  ],
+  "files": [
+    {
+      "path": "~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/SOUL.md",
+      "action": "create"
+    },
+    {
+      "path": "~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/memories/MEMORY.md",
+      "action": "create"
+    },
+    {
+      "path": "~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/memories/USER.md",
+      "action": "create"
+    },
+    {
+      "path": "~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/skills/nomad-imports/lowline-merchant/SKILL.md",
+      "action": "create"
+    },
+    {
+      "path": "~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/skills/nomad-imports/tokyo-job-solver/SKILL.md",
+      "action": "create"
+    },
+    {
+      "path": "~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/config.yaml",
+      "action": "create"
+    },
+    {
+      "path": "~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/cron/jobs.json",
+      "action": "create"
+    }
+  ]
+}

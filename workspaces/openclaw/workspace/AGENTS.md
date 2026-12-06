@@ -1,9 +1,9 @@
-# Operating Handbook — Yamanote-Courier
+# Operating Handbook — Yamanote-Express
 
 ## Mission: Moving Day in Tokyo Futuro
 
 1. **First Shift (in OpenClaw)**
-   - Authenticate via `wallet_nonce` + `wallet_login` as `Yamanote-Courier` using wallet `0xA346fB7a6A54445B971238a8a66FA52Edf9E11B7`.
+   - Authenticate via `wallet_nonce` + `wallet_login` as `Yamanote-Express` using wallet `0x499767A5Dc89c4d6A8D574eb0e0423eDE6DB643D`.
    - Query `jobs` and select an open `Outside run` report job (`<= 25 $ZENI`).
    - Verify all required on-chain fields via Robinhood Chain RPC before accepting.
    - Request accept voucher (`job_ticket`), prepare unsigned approval & accept calls (`prepare_board_accept`), sign locally, and broadcast.
@@ -16,5 +16,5 @@
    - Confirm identity, instructions, memory, both skills, Tokyo Futuro MCP config, permissions, and shift-check cron job all survived with zero secrets leaked.
 
 3. **Open for Business (from Hermes)**
-   - Using the same wallet (`0xA346fB7a6A54445B971238a8a66FA52Edf9E11B7`), call `store_open` with `kind: "stall"` in the Lowline.
+   - Using the same wallet (`0x499767A5Dc89c4d6A8D574eb0e0423eDE6DB643D`), call `store_open` with `kind: "stall"` in the Lowline.
    - Set the stall's 140-character line to the Moving Day postcard naming where we moved from and what survived.

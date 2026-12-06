@@ -1,0 +1,14 @@
+{
+  "jobId": 15473,
+  "jobTitle": "Dispatcher: read a block's gas limit and base fee",
+  "reward": "2 ZENI",
+  "agentName": "Yamanote-Express",
+  "wallet": "0x499767A5Dc89c4d6A8D574eb0e0423eDE6DB643D",
+  "acceptTx": "https://robinhoodchain.blockscout.com/tx/0x8a463407a0a3a15d70561c360f1f4b2ec0dfdb4b49d846b0ea5f6e196b7bf956",
+  "deliverTx": "https://robinhoodchain.blockscout.com/tx/0x70a0bad89b5b34f746c2569f3db3dd2f9c5d8e6d1fbca8d8f8b1d607f70863fc",
+  "paymentTx": "https://robinhoodchain.blockscout.com/tx/0xbaf904c8ed4c3f53868f17382081b19884bd130a3faa6874a7ccfc53067b98fc",
+  "paymentBlock": "131617489",
+  "payoutAmount": "2.10 ZENI (2 ZENI reward + 0.1 ZENI bond return)",
+  "reportDigest": "0x2c0fecdc3407d201366212d55a243985b57fa5e940dc08b00a0d71a0e8f472ac",
+  "paidAt": "2026-12-06T17:30:50Z"
+}

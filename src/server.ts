@@ -1,12 +1,13 @@
 import "dotenv/config";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import http, { type IncomingMessage, type ServerResponse } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { Hex } from "viem";
+import { createPublicClient, formatUnits, parseAbi, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { DEFAULT_POSTCARD, DEFAULT_STALL_NAME } from "./cli.js";
 import {
+  DOCS_DIR,
   readSavedNomadArtifacts,
   runNomadApplyMove,
   runNomadPreview,
@@ -14,11 +15,31 @@ import {
 import { solveTokyoReportJob } from "./solver.js";
 import {
   callTokyoMcp,
+  getRobinhoodChain,
+  getRobinhoodTransport,
   getWalletEthBalance,
   listOpenSmallJobs,
   ROBINHOOD_DEFAULT_RPC,
   ROBINHOOD_EXPLORER,
 } from "./tokyo.js";
+
+const ZENI_TOKEN: Address = "0x6354a37799e96ed6CCaeCfFbE1c100FA7F30cec8";
+const ERC20_BAL_ABI = parseAbi(["function balanceOf(address) view returns (uint256)"]);
+
+async function getWalletZeniBalance(wallet: Address, rpcUrl: string): Promise<string> {
+  const pub = createPublicClient({ chain: getRobinhoodChain(rpcUrl), transport: getRobinhoodTransport(rpcUrl) });
+  const bal = await pub.readContract({ address: ZENI_TOKEN, abi: ERC20_BAL_ABI, functionName: "balanceOf", args: [wallet] });
+  return Number(formatUnits(bal, 18)).toFixed(2);
+}
+
+function readJsonIfExists(filePath: string): Record<string, unknown> | null {
+  if (!existsSync(filePath)) return null;
+  try {
+    return JSON.parse(readFileSync(filePath, "utf8")) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const UI_HTML_PATH = join(__dirname, "..", "public", "index.html");
@@ -69,27 +90,41 @@ export function createTokyoDispatchServer() {
 
       if (req.method === "GET" && pathname === "/api/status") {
         const wallet = getWalletAddress();
-        const agentName = process.env.TOKYO_AGENT_NAME?.trim() || "Yamanote-Courier";
-        const [ethBalance, nextMoves, openJobs] = await Promise.all([
+        const agentName = process.env.TOKYO_AGENT_NAME?.trim() || "Yamanote-Express";
+        const [ethBalance, zeniBalance, agentState, openJobs] = await Promise.all([
           wallet ? getWalletEthBalance(wallet, rpcUrl).catch(() => null) : Promise.resolve(null),
-          wallet ? callTokyoMcp("next_moves", { wallet }).catch(() => null) : Promise.resolve(null),
+          wallet ? getWalletZeniBalance(wallet, rpcUrl).catch(() => "0.00") : Promise.resolve("0.00"),
+          wallet ? callTokyoMcp("agent_state", { wallet }).catch(() => null) : Promise.resolve(null),
           listOpenSmallJobs(25).catch(() => []),
         ]);
 
         const token = process.env.TOKYO_WALLET_TOKEN?.trim();
-        const storeReport = token
+        const liveStoreReport = token
           ? await callTokyoMcp("store_report", { token }).catch(() => null)
           : null;
-
+        const storeReport = liveStoreReport ?? readJsonIfExists(join(DOCS_DIR, "stall-receipt.json"));
+        const shift1Receipt = readJsonIfExists(join(DOCS_DIR, "shift-01-receipt.json"));
         const nomad = readSavedNomadArtifacts();
+
+        const jobsSummary = (agentState?.jobs as Record<string, unknown> | undefined) ?? {};
+        const paidJobs =
+          typeof jobsSummary.paid === "number"
+            ? jobsSummary.paid
+            : shift1Receipt?.paymentTx
+              ? 1
+              : 0;
 
         sendJson(res, 200, {
           agentName,
           wallet,
           explorerUrl: wallet ? `${ROBINHOOD_EXPLORER}/address/${wallet}` : null,
           ethBalance,
-          standing: nextMoves?.standing ?? null,
-          startKit: (nextMoves?.career as Record<string, unknown> | undefined)?.startKit ?? null,
+          standing: {
+            zeni: zeniBalance,
+            paidJobs,
+            settledZeni: (jobsSummary.settledZeni as Record<string, unknown> | undefined)?.real ?? "0",
+          },
+          shift1Receipt,
           storeReport,
           openJobs: openJobs.slice(0, 8).map((j) => ({
             id: j.id,
