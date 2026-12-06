@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { DEFAULT_POSTCARD, DEFAULT_STALL_NAME } from "../src/cli.js";
 import { runNomadPreview } from "../src/nomad-runner.js";
@@ -13,12 +16,17 @@ test("default Lowline stall name and postcard meet Tokyo Futuro length rules", (
 });
 
 test("Nomad dry-run preview transfers persona, instructions, memories, skills, MCP tool & routine", () => {
-  const preview = runNomadPreview();
-  assert.ok(preview.stdout.includes("Yamanote-Express"));
-  assert.ok(preview.stdout.includes("Hermes Agent"));
-  assert.ok(preview.stdout.includes("Workflows"));
-  assert.ok(preview.stdout.includes("Skills") || preview.stdout.includes("2 skills"));
-  assert.equal(preview.savedFiles.length, 2);
+  const scratchTarget = mkdtempSync(join(tmpdir(), "nomad-hermes-preview-"));
+  try {
+    const preview = runNomadPreview({ targetDir: scratchTarget, saveToDocs: false });
+    assert.ok(preview.stdout.includes("Yamanote-Express"));
+    assert.ok(preview.stdout.includes("Hermes Agent"));
+    assert.ok(preview.stdout.includes("7 new"));
+    assert.ok(preview.stdout.includes("Workflows"));
+    assert.ok(preview.stdout.includes("Skills") || preview.stdout.includes("2 skills"));
+  } finally {
+    rmSync(scratchTarget, { recursive: true, force: true });
+  }
 });
 
 test("solveTokyoReportJob solves a live <=25 ZENI Robinhood Chain job deterministically", async () => {

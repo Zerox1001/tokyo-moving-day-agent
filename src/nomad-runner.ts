@@ -45,21 +45,27 @@ function ensureOpenClawAbsoluteWorkspacePath() {
  * Runs `nomad move openclaw:<src> hermes:<dst> --dry-run --details` and saves
  * secret-free human + JSON preview artifacts into `docs/`.
  */
-export function runNomadPreview(): NomadRunOutput {
+export function runNomadPreview(opts?: { targetDir?: string; saveToDocs?: boolean }): NomadRunOutput {
   ensureOpenClawAbsoluteWorkspacePath();
-  mkdirSync(HERMES_DIR, { recursive: true });
-  mkdirSync(DOCS_DIR, { recursive: true });
+  const targetDir = opts?.targetDir ?? HERMES_DIR;
+  const saveToDocs = opts?.saveToDocs ?? true;
+  mkdirSync(targetDir, { recursive: true });
+  if (saveToDocs) mkdirSync(DOCS_DIR, { recursive: true });
 
   const fromSpec = `openclaw:${OPENCLAW_DIR}`;
-  const toSpec = `hermes:${HERMES_DIR}`;
+  const toSpec = `hermes:${targetDir}`;
 
   const textOut = runNomad(["move", fromSpec, toSpec, "--dry-run", "--details"]);
   const jsonOut = runNomad(["move", fromSpec, toSpec, "--dry-run", "--details", "--json"]);
 
-  const previewTxtPath = join(DOCS_DIR, "nomad-preview.txt");
-  const previewJsonPath = join(DOCS_DIR, "nomad-preview.json");
-  writeFileSync(previewTxtPath, textOut, "utf8");
-  writeFileSync(previewJsonPath, jsonOut, "utf8");
+  const savedFiles: string[] = [];
+  if (saveToDocs) {
+    const previewTxtPath = join(DOCS_DIR, "nomad-preview.txt");
+    const previewJsonPath = join(DOCS_DIR, "nomad-preview.json");
+    writeFileSync(previewTxtPath, textOut, "utf8");
+    writeFileSync(previewJsonPath, jsonOut, "utf8");
+    savedFiles.push(previewTxtPath, previewJsonPath);
+  }
 
   let parsed: Record<string, unknown> | undefined;
   try {
@@ -72,7 +78,7 @@ export function runNomadPreview(): NomadRunOutput {
     command: `nomad move openclaw:workspaces/openclaw hermes:workspaces/hermes --dry-run --details`,
     stdout: textOut,
     json: parsed,
-    savedFiles: [previewTxtPath, previewJsonPath],
+    savedFiles,
   };
 }
 

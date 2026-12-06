@@ -1,4 +1,4 @@
-Migration preview  plan_01m966xssqffnmd773aeqw72hg
+Migration preview  plan_01m9675mjdzr7c04dnfh286xp5
 Agent        Yamanote-Express (01M95YN2G746FKPTQJ1Q4Z0DHX)
 From         OpenClaw (~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/openclaw)
 To           Hermes Agent at C:\Users\Admin\.gemini\antigravity\scratch\tokyo-moving-day-agent\workspaces\hermes [PARTIAL] as default
@@ -16,14 +16,14 @@ Models        Supported with conversion  1      Hermes Agent stores this in a di
 Permissions   Supported with conversion  3      Hermes Agent stores this in a different structure, so Nomad converts it. Shell allow patterns map to command_allowlist. Other rules are documented. 3 restriction(s) may not be enforced by the destination.
 Workflows     Fully supported            1      Hermes Agent stores this natively. Imported routines always start disabled.
 
-File changes  0 new, 0 modified, 0 kept, 7 unchanged
-same  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/SOUL.md                                         Persona and instructions in SOUL.md
-same  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/memories/MEMORY.md                              4 memory entries
-same  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/memories/USER.md                                4 user entries
-same  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/skills/nomad-imports/lowline-merchant/SKILL.md  Skill "lowline-merchant"
-same  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/skills/nomad-imports/tokyo-job-solver/SKILL.md  Skill "tokyo-job-solver"
-same  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/config.yaml                                     Model, MCP servers and command allowlist in config.yaml
-same  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/cron/jobs.json                                  1 cron job(s), imported paused
+File changes  7 new, 0 modified, 0 kept, 0 unchanged
+create  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/SOUL.md                                         Persona and instructions in SOUL.md
+create  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/memories/MEMORY.md                              4 memory entries
+create  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/memories/USER.md                                4 user entries
+create  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/skills/nomad-imports/lowline-merchant/SKILL.md  Skill "lowline-merchant"
+create  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/skills/nomad-imports/tokyo-job-solver/SKILL.md  Skill "tokyo-job-solver"
+create  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/config.yaml                                     Model, MCP servers and command allowlist in config.yaml
+create  ~/.gemini/antigravity/scratch/tokyo-moving-day-agent/workspaces/hermes/cron/jobs.json                                  1 cron job(s), imported paused
 
 Converted
   instructions: 1 section(s) (instruction files -> Nomad section of SOUL.md)
