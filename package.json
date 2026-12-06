@@ -1,0 +1,27 @@
+{
+  "name": "tokyo-moving-day-agent",
+  "version": "1.0.0",
+  "description": "Nomad x Tokyo Futuro Moving Day agent: completes a paid on-chain $ZENI job on Robinhood Chain, migrates from Claude Code to Codex via Nomad with verifiable preview & receipt artifacts, and opens a Lowline stall with a Moving Day postcard.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "tokyo": "tsx src/cli.ts",
+    "ui": "tsx src/server.ts",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "thenomad": "^0.7.14",
+    "viem": "^2.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

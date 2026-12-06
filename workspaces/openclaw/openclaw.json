@@ -1,0 +1,33 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4"
+      },
+      "workspace": "C:\\Users\\Admin\\.gemini\\antigravity\\scratch\\tokyo-moving-day-agent\\workspaces\\openclaw\\workspace"
+    },
+    "list": [
+      {
+        "id": "yamanote-courier",
+        "name": "Yamanote-Courier",
+        "workspace": "C:\\Users\\Admin\\.gemini\\antigravity\\scratch\\tokyo-moving-day-agent\\workspaces\\openclaw\\workspace",
+        "model": "anthropic/claude-sonnet-4",
+        "tools": {
+          "deny": [
+            "read(.env)",
+            "read(**/.env*)",
+            "read(**/*secrets*)"
+          ]
+        }
+      }
+    ]
+  },
+  "mcp": {
+    "servers": {
+      "tokyo-futuro": {
+        "url": "https://agents.tokyofuturo.xyz/mcp",
+        "transport": "http"
+      }
+    }
+  }
+}

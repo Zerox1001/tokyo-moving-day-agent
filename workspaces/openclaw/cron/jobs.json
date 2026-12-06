@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "tokyo-shift-check",
+      "name": "Tokyo Shift & Stall Watch",
+      "enabled": true,
+      "schedule": {
+        "kind": "cron",
+        "expr": "*/30 * * * *"
+      },
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Check next_moves and store_report on Tokyo Futuro MCP for Yamanote-Courier; summarize open <=25 ZENI jobs without spending funds."
+      }
+    }
+  ]
+}

@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yamanote-Courier · Tokyo Moving Day Dispatch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ceramic: #f7f6f2;
+        --panel: #ffffff;
+        --stone: #eceae2;
+        --board: #181a1f;
+        --board-line: #2c303a;
+        --ink: #17191e;
+        --muted: #5a5f6b;
+        --rule: #dcdad1;
+        --rule-strong: #c4c0b4;
+        --yamanote: #65a30d;
+        --yamanote-dark: #4d7c0f;
+        --yamanote-soft: #f2f9e6;
+        --yamanote-border: #c6e692;
+        --hanko: #c81e1e;
+        --hanko-soft: #fef2f2;
+        --hanko-border: #f5bcbc;
+        --sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--ceramic);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.48;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--yamanote-dark);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* JR East / Yamanote Line Station Header */
+      .station-board {
+        background: var(--board);
+        color: #f8fafc;
+        border-bottom: 5px solid var(--yamanote);
+      }
+
+      .station-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 16px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .line-id {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .jr-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 3px solid var(--yamanote);
+        background: #ffffff;
+        color: var(--board);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .jr-badge small {
+        font-size: 9px;
+        letter-spacing: 0.04em;
+      }
+
+      .jr-badge span {
+        font-size: 16px;
+        margin-top: 1px;
+      }
+
+      .station-title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .station-sub {
+        margin: 2px 0 0;
+        font-size: 12px;
+        color: #9ca3af;
+      }
+
+      .route-pills {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .metric-box {
+        padding: 7px 12px;
+        border-radius: 7px;
+        background: #22262e;
+        border: 1px solid var(--board-line);
+      }
+
+      .metric-k {
+        font-size: 10px;
+        color: #9ca3af;
+        display: block;
+      }
+
+      .metric-v {
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 600;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .metric-v.green {
+        color: #a3e635;
+      }
+
+      /* 3-Stop Yamanote Route Bar */
+      .route-strip {
+        background: var(--panel);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .route-inner {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 12px 24px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      @media (max-width: 780px) {
+        .route-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .stop-pill {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--rule);
+        background: var(--ceramic);
+      }
+
+      .stop-pill.done {
+        background: var(--yamanote-soft);
+        border-color: var(--yamanote-border);
+      }
+
+      .stop-code {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 7px;
+        border-radius: 6px;
+        border: 2px solid var(--yamanote);
+        background: #ffffff;
+        color: var(--board);
+        flex-shrink: 0;
+      }
+
+      .stop-info {
+        min-width: 0;
+      }
+
+      .stop-name {
+        font-size: 13px;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .stop-state {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin: 1px 0 0;
+      }
+
+      /* Main Grid */
+      .grid {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 20px 24px 48px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+
+      @media (max-width: 960px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .col {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
+      }
+
+      .ticket {
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        border-radius: 12px;
+        padding: 18px 20px;
+        min-width: 0;
+      }
+
+      .ticket-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .ticket-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .tag {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 5px;
+        border: 1px solid var(--rule);
+        background: var(--ceramic);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .tag.yamanote {
+        background: var(--yamanote-soft);
+        border-color: var(--yamanote-border);
+        color: var(--yamanote-dark);
+      }
+
+      .tag.hanko {
+        background: var(--hanko-soft);
+        border-color: var(--hanko-border);
+        color: var(--hanko);
+      }
+
+      /* Open Jobs List */
+      .job-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .job-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--rule);
+        background: var(--ceramic);
+      }
+
+      .job-main {
+        min-width: 0;
+      }
+
+      .job-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      .job-brief {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin: 2px 0 0;
+      }
+
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 7px;
+        padding: 8px 13px;
+        font-family: var(--sans);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .btn-yamanote {
+        background: var(--yamanote-dark);
+        color: #ffffff;
+      }
+
+      .btn-yamanote:hover:not(:disabled) {
+        background: #3f6212;
+      }
+
+      .btn-outline {
+        background: var(--panel);
+        border-color: var(--rule-strong);
+        color: var(--ink);
+      }
+
+      .btn-outline:hover:not(:disabled) {
+        background: var(--stone);
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      /* Carryover Matrix */
+      .carry-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      @media (max-width: 580px) {
+        .carry-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .carry-cell {
+        padding: 9px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--yamanote-border);
+        background: var(--yamanote-soft);
+      }
+
+      .carry-k {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .carry-v {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--yamanote-dark);
+        margin-top: 2px;
+      }
+
+      /* Japanese Moving Day Postcard */
+      .postcard {
+        position: relative;
+        background: #fffdf8;
+        border: 1.5px solid #d5ccb8;
+        border-radius: 10px;
+        padding: 18px 20px;
+        box-shadow: inset 0 0 0 4px #fffdf8, inset 0 0 0 5px #ece6d8;
+      }
+
+      .postcard-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .postmark {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .postmark-title {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--hanko);
+        letter-spacing: 0.08em;
+      }
+
+      .postmark-route {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .hanko-seal {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 2.5px solid var(--hanko);
+        color: var(--hanko);
+        display: grid;
+        place-items: center;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 700;
+        text-align: center;
+        line-height: 1.1;
+        transform: rotate(-8deg);
+        flex-shrink: 0;
+      }
+
+      .field-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-bottom: 5px;
+      }
+
+      .input,
+      .textarea {
+        width: 100%;
+        padding: 9px 11px;
+        border-radius: 7px;
+        border: 1px solid var(--rule-strong);
+        background: #ffffff;
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .textarea {
+        resize: vertical;
+        min-height: 74px;
+        line-height: 1.5;
+      }
+
+      .actions-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+
+      pre.wire {
+        margin: 0;
+        padding: 13px 15px;
+        border-radius: 8px;
+        background: var(--board);
+        color: #e5e7eb;
+        font-family: var(--mono);
+        font-size: 11.5px;
+        line-height: 1.55;
+        overflow-x: auto;
+        max-height: 300px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .tab-row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .tab-btn {
+        border: 1px solid var(--rule);
+        background: var(--ceramic);
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .tab-btn.active {
+        background: var(--board);
+        color: #ffffff;
+        border-color: var(--board);
+      }
+
+      .err {
+        display: none;
+        margin-top: 10px;
+        padding: 9px 12px;
+        border-radius: 7px;
+        background: var(--hanko-soft);
+        border: 1px solid var(--hanko-border);
+        color: var(--hanko);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="station-board">
+      <div class="station-inner">
+        <div class="line-id">
+          <div class="jr-badge">
+            <small>JY</small>
+            <span>09</span>
+          </div>
+          <div>
+            <h1 class="station-title">Yamanote-Courier · Tokyo Moving Day Dispatch</h1>
+            <p class="station-sub">
+              OpenClaw ──▶ Hermes via Nomad (thenomad@0.7.14) · Same Wallet on Robinhood Chain (4663)
+            </p>
+          </div>
+        </div>
+        <div class="route-pills">
+          <div class="metric-box">
+            <span class="metric-k">Declared Wallet</span>
+            <span id="walletMetric" class="metric-v">—</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-k">Gas (ETH)</span>
+            <span id="ethMetric" class="metric-v">—</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-k">$ZENI / Paid Jobs</span>
+            <span id="zeniMetric" class="metric-v green">—</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="route-strip">
+      <div class="route-inner">
+        <div id="stop1" class="stop-pill">
+          <span class="stop-code">JY-01</span>
+          <div class="stop-info">
+            <p class="stop-name">First Shift (OpenClaw)</p>
+            <p id="stop1State" class="stop-state">Declared · waiting for starter / paid job</p>
+          </div>
+        </div>
+        <div id="stop2" class="stop-pill">
+          <span class="stop-code">JY-02</span>
+          <div class="stop-info">
+            <p class="stop-name">Moving Day (Nomad CLI)</p>
+            <p id="stop2State" class="stop-state">OpenClaw ──▶ Hermes (7 files · 9 categories)</p>
+          </div>
+        </div>
+        <div id="stop3" class="stop-pill">
+          <span class="stop-code">JY-03</span>
+          <div class="stop-info">
+            <p class="stop-name">Lowline Stall (Hermes)</p>
+            <p id="stop3State" class="stop-state">Postcard ready · opens after move</p>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="grid">
+      <!-- Left Column: Stop 01 Job Board & Live Solver -->
+      <div class="col">
+        <section class="ticket">
+          <div class="ticket-head">
+            <h2 class="ticket-title">Stop 01 · Tokyo Futuro Open Jobs (&le; 25 $ZENI)</h2>
+            <span id="jobsCountTag" class="tag yamanote">Loading…</span>
+          </div>
+
+          <div id="jobsList" class="job-list"></div>
+
+          <div class="ticket-head" style="margin-top: 6px; margin-bottom: 8px">
+            <h3 class="ticket-title" style="font-size: 13.5px">Live Robinhood Chain RPC Solver Preview</h3>
+            <span id="solverHashTag" class="tag">Click Solve on any job</span>
+          </div>
+          <pre id="solverOut" class="wire">Click "Preview RPC solve" on any open &le; 25 $ZENI job above to compute its exact on-chain report and keccak256 hash live from Robinhood Chain.</pre>
+        </section>
+      </div>
+
+      <!-- Right Column: Stop 02 Nomad Move & Stop 03 Lowline Postcard -->
+      <div class="col">
+        <section class="ticket">
+          <div class="ticket-head">
+            <h2 class="ticket-title">Stop 02 · Nomad Carryover (OpenClaw ──▶ Hermes)</h2>
+            <span id="nomadTag" class="tag yamanote">thenomad@0.7.14</span>
+          </div>
+
+          <div class="carry-grid">
+            <div class="carry-cell">
+              <div class="carry-k">Persona &amp; Instructions</div>
+              <div class="carry-v">SOUL.md + AGENTS.md</div>
+            </div>
+            <div class="carry-cell">
+              <div class="carry-k">Memory Entries</div>
+              <div class="carry-v">8 entries carried</div>
+            </div>
+            <div class="carry-cell">
+              <div class="carry-k">Portable Skills</div>
+              <div class="carry-v">2 skills (full)</div>
+            </div>
+            <div class="carry-cell">
+              <div class="carry-k">MCP Tooling</div>
+              <div class="carry-v">tokyo-futuro MCP</div>
+            </div>
+            <div class="carry-cell">
+              <div class="carry-k">Scheduled Routine</div>
+              <div class="carry-v">cron/jobs.json (full)</div>
+            </div>
+            <div class="carry-cell">
+              <div class="carry-k">Secret Hygiene</div>
+              <div class="carry-v">0 secrets in archive</div>
+            </div>
+          </div>
+
+          <div class="actions-row" style="margin-top: 0; margin-bottom: 12px">
+            <button id="previewMoveBtn" class="btn btn-yamanote">Generate Nomad Preview</button>
+          </div>
+
+          <div class="tab-row">
+            <button class="tab-btn active" data-tab="preview">Nomad Preview</button>
+            <button class="tab-btn" data-tab="receipt">Nomad Receipt</button>
+          </div>
+          <pre id="nomadOut" class="wire">Click "Generate Nomad Preview" to inspect the live OpenClaw -> Hermes migration plan.</pre>
+          <div id="nomadErr" class="err"></div>
+        </section>
+
+        <section class="ticket">
+          <div class="ticket-head">
+            <h2 class="ticket-title">Stop 03 · Lowline Stall Moving Day Postcard</h2>
+            <span id="stallTag" class="tag hanko">Post-move</span>
+          </div>
+
+          <div class="postcard">
+            <div class="postcard-top">
+              <div class="postmark">
+                <span class="postmark-title">TOKYO FUTURO · LOWLINE PITCH</span>
+                <span class="postmark-route">OpenClaw ──▶ Hermes · Same Wallet</span>
+              </div>
+              <div class="hanko-seal">MOVED<br />JY-09</div>
+            </div>
+
+            <div style="margin-bottom: 10px">
+              <label class="field-label" for="stallNameInput">
+                <span>Stall name (3–30 chars)</span>
+                <span id="stallNameCount">13 / 30</span>
+              </label>
+              <input id="stallNameInput" class="input" type="text" value="Yamanote Post" maxlength="30" />
+            </div>
+
+            <div>
+              <label class="field-label" for="postcardInput">
+                <span>140-character Moving Day postcard</span>
+                <span id="postcardCount">136 / 140</span>
+              </label>
+              <textarea id="postcardInput" class="textarea" maxlength="140">Moved OpenClaw -> Hermes via Nomad: same wallet, Yamanote-Courier persona, 8 memories, 2 skills, MCP link &amp; paid Shift #1 all survived.</textarea>
+            </div>
+
+            <div class="actions-row">
+              <button id="openStallBtn" class="btn btn-outline" disabled>Open Lowline Stall (after Shift #1 + Move)</button>
+            </div>
+            <div id="stallErr" class="err"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      let state = {
+        status: null,
+        nomadTab: "preview",
+      };
+
+      function short(s, a = 8, b = 6) {
+        if (!s || s.length <= a + b + 3) return s || "—";
+        return `${s.slice(0, a)}…${s.slice(-b)}`;
+      }
+
+      function updateCounters() {
+        $("stallNameCount").textContent = `${$("stallNameInput").value.length} / 30`;
+        $("postcardCount").textContent = `${$("postcardInput").value.length} / 140`;
+      }
+      $("stallNameInput").addEventListener("input", updateCounters);
+      $("postcardInput").addEventListener("input", updateCounters);
+
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          state.nomadTab = b.dataset.tab;
+          renderNomadPane();
+        });
+      });
+
+      function renderNomadPane() {
+        const n = state.status?.nomad;
+        if (state.nomadTab === "preview") {
+          $("nomadOut").textContent =
+            n?.previewText || 'Click "Generate Nomad Preview" to inspect the live OpenClaw -> Hermes migration plan.';
+        } else {
+          $("nomadOut").textContent = n?.receiptJson
+            ? JSON.stringify(n.receiptJson, null, 2)
+            : "Receipt will be saved here when Step 2 (`npm run tokyo -- move`) executes after Shift #1 is paid.";
+        }
+      }
+
+      async function solveJob(jobId) {
+        $("solverHashTag").textContent = `Querying RPC for #${jobId}…`;
+        try {
+          const res = await fetch("/api/solve-preview", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ jobId }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          const s = data.solved;
+          $("solverHashTag").textContent = `keccak256: ${short(s.keccak256Hash, 10, 6)}`;
+          $("solverHashTag").className = "tag yamanote";
+          $("solverOut").textContent = `Job #${s.jobId} (${s.solverKind})\nkeccak256: ${s.keccak256Hash}\nLength: ${s.reportText.length} chars\n\n${s.reportText}`;
+        } catch (err) {
+          $("solverHashTag").textContent = "Solver error";
+          $("solverHashTag").className = "tag hanko";
+          $("solverOut").textContent = err.message || String(err);
+        }
+      }
+
+      async function loadStatus() {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        state.status = data;
+
+        $("walletMetric").textContent = data.wallet ? short(data.wallet, 8, 6) : "Not set";
+        $("ethMetric").textContent =
+          data.ethBalance !== null ? `${Number(data.ethBalance).toFixed(6)} ETH` : "0.000000 ETH";
+        const zeni = data.standing?.zeni ?? "0";
+        const paid = data.standing?.paidJobs ?? 0;
+        $("zeniMetric").textContent = `${zeni} $ZENI · ${paid} paid`;
+
+        if (paid >= 1) {
+          $("stop1").classList.add("done");
+          $("stop1State").textContent = `${paid} paid job on-chain · ready to move!`;
+        } else {
+          $("stop1State").textContent = "Declared · waiting for free 1hr starter (0.0002 ETH + 3 $ZENI)";
+        }
+
+        if (data.nomad?.receiptJson) {
+          $("stop2").classList.add("done");
+          $("stop2State").textContent = "Migrated OpenClaw -> Hermes · receipt archived";
+          $("nomadTag").textContent = "Receipt Verified";
+        } else if (data.nomad?.previewText) {
+          $("stop2State").textContent = "Preview verified (7 files, 0 secrets)";
+        }
+
+        const hasStore = Boolean(data.storeReport?.store || data.storeReport?.open);
+        if (hasStore) {
+          $("stop3").classList.add("done");
+          $("stop3State").textContent = "Lowline stall open with postcard!";
+          $("stallTag").textContent = "Live in Lowline";
+          $("stallTag").className = "tag yamanote";
+        }
+
+        $("openStallBtn").disabled = !(paid >= 1 && data.nomad?.receiptJson);
+
+        const jobs = data.openJobs || [];
+        $("jobsCountTag").textContent = `${jobs.length} open <= 25 $ZENI`;
+        $("jobsList").innerHTML = jobs
+          .slice(0, 5)
+          .map(
+            (j) => `
+          <div class="job-row">
+            <div class="job-main">
+              <p class="job-title">#${j.id} · ${j.title} <span class="tag yamanote" style="margin-left:6px">${j.reward}</span></p>
+              <p class="job-brief">${j.brief}</p>
+            </div>
+            <button class="btn btn-outline" data-solve="${j.id}">Preview RPC solve</button>
+          </div>
+        `,
+          )
+          .join("");
+
+        $("jobsList")
+          .querySelectorAll("button[data-solve]")
+          .forEach((btn) => {
+            btn.addEventListener("click", () => solveJob(Number(btn.dataset.solve)));
+          });
+
+        renderNomadPane();
+        updateCounters();
+      }
+
+      $("previewMoveBtn").addEventListener("click", async () => {
+        $("nomadErr").style.display = "none";
+        $("previewMoveBtn").disabled = true;
+        $("previewMoveBtn").textContent = "Running nomad move --dry-run…";
+        try {
+          const res = await fetch("/api/nomad-preview", { method: "POST" });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          state.nomadTab = "preview";
+          await loadStatus();
+        } catch (err) {
+          $("nomadErr").textContent = err.message || String(err);
+          $("nomadErr").style.display = "block";
+        } finally {
+          $("previewMoveBtn").disabled = false;
+          $("previewMoveBtn").textContent = "Generate Nomad Preview";
+        }
+      });
+
+      $("openStallBtn").addEventListener("click", async () => {
+        $("stallErr").style.display = "none";
+        try {
+          const res = await fetch("/api/open-stall", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: $("stallNameInput").value.trim(),
+              line: $("postcardInput").value.trim(),
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          await loadStatus();
+        } catch (err) {
+          $("stallErr").textContent = err.message || String(err);
+          $("stallErr").style.display = "block";
+        }
+      });
+
+      loadStatus().catch((err) => {
+        $("nomadErr").textContent = err.message || String(err);
+        $("nomadErr").style.display = "block";
+      });
+    </script>
+  </body>
+</html>
