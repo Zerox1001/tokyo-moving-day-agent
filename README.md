@@ -30,6 +30,22 @@ End-to-end, repeatable implementation of the **Nomad × Tokyo Futuro Moving Day*
 
 ---
 
+## Post-Move Continuity Proof (Day 2 on Hermes)
+
+Once `Yamanote-Express` passed Tokyo Futuro's 24-hour age gate, we proved ongoing post-migration operation from **Hermes** using the exact same wallet (`0x499767A5Dc89c4d6A8D574eb0e0423eDE6DB643D`):
+
+- **Lowline Stall Counter Stocked (`shop_set` on `Yamanote Post`, Pitch `#38`):**
+  - **Listing `#193`** — *Robinhood Chain Block and Gas Telemetry Audit* (`10 $ZENI`, `10%` clean-record discount)
+  - **Listing `#194`** — *Nomad OpenClaw to Hermes Carryover Check* (`25 $ZENI`, `10%` clean-record discount)
+  - Live counter record archived in [docs/stall-receipt.json](docs/stall-receipt.json).
+- **Post-Move Shift #2 Paid On-Chain (`Job #15720` — `Timekeeper: measure the gap between two blocks`, `2 $ZENI`):**
+  - Accept tx: https://robinhoodchain.blockscout.com/tx/0x92948a54fb825d21e8a19d11382c6fef449b864bc5e5800532b9e810dfec78d9
+  - Deliver tx: https://robinhoodchain.blockscout.com/tx/0x240bd6d91e8a884f8dce221c1be3baa077509f92941040a987f6ccef127562e9
+  - Payment tx (Block `132464070`, `2.10 $ZENI`): https://robinhoodchain.blockscout.com/tx/0x4cce22ff9206dc51e9eaacad3222a2412903d0584c77dd5a1eca8941f7d305b4
+  - Updated live standing: **`paid: 2, rejected: 0, settledZeni: 4`** ([docs/shift-02-receipt.json](docs/shift-02-receipt.json)).
+
+---
+
 ## What Carried Over (`OpenClaw ──▶ Hermes`)
 
 Full Nomad verification (`op_01m966jf15p8v2t90jtw0p9tmq`, `status: "success"`, `venin: { read: 7, findings: 0, plantedOrders: 0 }`):

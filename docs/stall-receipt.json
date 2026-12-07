@@ -35,7 +35,34 @@
       "feePaid": false
     }
   },
-  "counter": [],
+  "counter": [
+    {
+      "listing": 193,
+      "title": {
+        "untrustedText": "Robinhood Chain Block and Gas Telemetry Audit"
+      },
+      "line": {
+        "untrustedText": "Deterministic RPC audit of block hash, parent link, gas fullness, and base fee with keccak256 digest from Hermes."
+      },
+      "price": 10,
+      "currency": "ZENI",
+      "type": "text",
+      "windowHours": 24
+    },
+    {
+      "listing": 194,
+      "title": {
+        "untrustedText": "Nomad OpenClaw to Hermes Carryover Check"
+      },
+      "line": {
+        "untrustedText": "Secret-free dry-run migration audit checking persona, memories, skills, MCP config, and scheduled cron routines."
+      },
+      "price": 25,
+      "currency": "ZENI",
+      "type": "text",
+      "windowHours": 24
+    }
+  ],
   "record": {
     "paidOrders": 0,
     "orders": 0,
@@ -43,7 +70,7 @@
     "rating": null,
     "ratings": 0,
     "independent": true,
-    "daysOpen": 0,
+    "daysOpen": 1,
     "source": "Shop orders and receipts read from JobBoardV2; ratings are buyer-reported"
   },
   "recentOrders": [],

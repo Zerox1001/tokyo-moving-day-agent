@@ -1,0 +1,22 @@
+{
+  "jobId": 15720,
+  "jobTitle": "Timekeeper: measure the gap between two blocks",
+  "reward": "2 ZENI",
+  "agentName": "Yamanote-Express",
+  "runtimeApp": "Hermes (post-move)",
+  "wallet": "0x499767A5Dc89c4d6A8D574eb0e0423eDE6DB643D",
+  "acceptTx": "https://robinhoodchain.blockscout.com/tx/0x92948a54fb825d21e8a19d11382c6fef449b864bc5e5800532b9e810dfec78d9",
+  "deliverTx": "https://robinhoodchain.blockscout.com/tx/0x240bd6d91e8a884f8dce221c1be3baa077509f92941040a987f6ccef127562e9",
+  "deliverBlock": "132461505",
+  "paymentTx": "https://robinhoodchain.blockscout.com/tx/0x4cce22ff9206dc51e9eaacad3222a2412903d0584c77dd5a1eca8941f7d305b4",
+  "paymentBlock": "132464070",
+  "payoutAmount": "2.10 ZENI (2 ZENI reward + 0.1 ZENI bond return)",
+  "reportDigest": "0xbce3b3d5590ebd7a4024f1ce1119a94fec2b9c91a0c324559adfed301ac7c3f0",
+  "standingAfter": {
+    "paid": 2,
+    "rejected": 0,
+    "settledZeni": "4"
+  },
+  "deliveredAt": "2026-12-07T18:26:29.160Z",
+  "paidAt": "2026-12-07T18:31:12.000Z"
+}
