@@ -1,5 +1,8 @@
 # Yamanote-Express — Moving Day: Take Your Agent To Tokyo
 
+[![CI](https://github.com/Zerox1001/tokyo-moving-day-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Zerox1001/tokyo-moving-day-agent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 End-to-end, repeatable implementation of the **Nomad × Tokyo Futuro Moving Day** bounty on **Robinhood Chain Mainnet (`chainId: 4663`)**:
 
 1. **First shift (`OpenClaw`):** Declared `Yamanote-Express` (`0x499767A5Dc89c4d6A8D574eb0e0423eDE6DB643D`) in Tokyo Futuro, deterministically solved open Job `#15473` (`2 $ZENI`) via Robinhood Chain RPC, delivered on-chain, and verified the automated poster's on-chain `$ZENI` payout.
